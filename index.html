@@ -12,7 +12,7 @@ main{padding:30px 36px;max-width:1400px;width:100%}.top{display:flex;justify-con
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 2px 8px rgba(19,45,37,.035)}.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.card h3{font-size:15px;margin:0 0 7px}.small{font-size:11px;color:var(--muted)}.metric{font-size:28px;font-weight:760;margin-top:12px}.metriclabel{font-size:11px;color:var(--muted)}
 .alert{border-left:4px solid #c98d32;background:var(--warnbg);padding:14px;border-radius:10px;margin-top:14px}.alert strong{font-size:13px}.alert p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#6f5a35}.row{display:flex;gap:10px;align-items:center}.pill{font-size:10px;padding:5px 8px;border-radius:999px;background:#eef2ef;color:#4c625b}.bar{height:7px;background:#e8eeeb;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}.chat{display:flex;flex-direction:column;gap:10px;margin-top:16px}.msg{max-width:82%;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5}.user{align-self:flex-end;background:#e4efe9}.ai{background:#f0f4f1;border:1px solid #e1e8e4}.input{display:flex;margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.input input{flex:1;border:0;padding:12px;font-size:12px;outline:none}.input button{border:0;background:var(--accent);color:white;padding:0 15px;font-weight:700}.table{width:100%;border-collapse:collapse;margin-top:12px}.table th,.table td{text-align:left;padding:10px 7px;border-bottom:1px solid #edf0ee;font-size:11px}.table th{color:var(--muted);font-weight:600}.status{font-size:10px;color:var(--accent);font-weight:700}.module{display:none}.module.active{display:block}.hero-actions{display:flex;gap:8px;margin-top:15px}.action{padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:11px;color:var(--ink);cursor:pointer}.action.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:relative}.side .foot{position:static;margin-top:25px}.span4,.span5,.span7,.span8{grid-column:span 12}main{padding:22px}.top{align-items:flex-start;gap:12px}.badge{display:none}}
-</style>
+.input button:disabled{opacity:.55;cursor:wait}.chat{max-height:520px;overflow-y:auto}\n</style>
 </head>
 <body>
 <div class="app">
@@ -25,7 +25,8 @@ main{padding:30px 36px;max-width:1400px;width:100%}.top{display:flex;justify-con
 <div class="card span5"><h3>Decision pipeline</h3><div class="row"><span class="pill">Weather</span><span class="pill">Crop</span><span class="pill">Location</span><span class="pill">Farmer input</span></div><div style="margin-top:18px"><div class="small">Signal confidence</div><div class="bar"><i style="width:82%"></i></div><div class="small" style="margin-top:5px">82% · human review recommended</div></div><div style="margin-top:18px"><div class="small">Actionability</div><div class="bar"><i style="width:91%"></i></div><div class="small" style="margin-top:5px">91% · clear next step</div></div></div>
 <div class="card span12"><h3>Product architecture</h3><div class="grid" style="margin-top:12px"><div class="card span4"><h3>01 · Observe</h3><div class="small">Collect farmer observations, photos, weather, satellite and contextual data.</div></div><div class="card span4"><h3>02 · Predict</h3><div class="small">Combine AI with agricultural knowledge and climate signals to assess risk and likely scenarios.</div></div><div class="card span4"><h3>03 · Act</h3><div class="small">Deliver explainable, localised recommendations through extension workers, WhatsApp and other low-connectivity channels.</div></div></div></div></div></section>
 
-<section id="extension" class="module"><div class="top"><div><div class="eyebrow">Module 01</div><div class="title">Extension Copilot</div><div class="sub">An AI agronomist for every extension worker.</div></div></div><div class="grid"><div class="card span7"><h3>Ask AgriSense</h3><div class="small">Describe the farmer's situation. Add location and crop stage where known.</div><div class="chat"><div class="msg user">Farmer in Makueni. Maize is 18 days after planting. Leaves are yellowing and we have had little rain.</div><div class="msg ai"><strong>Initial assessment</strong><br>Possible moisture stress is the leading hypothesis. Nitrogen deficiency is also possible. Ask whether lower leaves are affected first and check soil moisture before recommending fertilizer.<br><br><strong>Recommended action</strong><br>1. Verify soil moisture.<br>2. Avoid immediate fertilizer application if the soil is dry.<br>3. Monitor for recovery after rainfall.<br><br><span class="status">Confidence: moderate · human review recommended</span></div></div><div class="input"><input placeholder="Ask about a farmer, crop, pest, weather or livestock issue…"/><button onclick="alert('Prototype: AI response would be generated here.')">Ask</button></div></div><div class="card span5"><h3>Farmer profile</h3><table class="table"><tr><th>Location</th><td>Makueni</td></tr><tr><th>Crop</th><td>Maize</td></tr><tr><th>Stage</th><td>18 DAP</td></tr><tr><th>Rainfall</th><td>Below normal</td></tr><tr><th>Risk</th><td><span class="status">Moderate</span></td></tr></table><h3 style="margin-top:20px">Why this matters</h3><div class="small">The system supports—not replaces—the extension worker. Every recommendation can be reviewed, corrected and fed back into the evidence system.</div></div></div></section>
+<section id="extension" class="module"><div class="top"><div><div class="eyebrow">Module 01</div><div class="title">Extension Copilot</div><div class="sub">An AI agronomist for every extension worker.</div></div></div><div class="grid"><div class="card span7"><h3>Ask AgriSense</h3><div class="small">Describe the farmer's situation. Add location and crop stage where known.</div><div class="chat"><div class="msg user">Farmer in Makueni. Maize is 18 days after planting. Leaves are yellowing and we have had little rain.</div><div class="msg ai"><strong>Initial assessment</strong><br>Possible moisture stress is the leading hypothesis. Nitrogen deficiency is also possible. Ask whether lower leaves are affected first and check soil moisture before recommending fertilizer.<br><br><strong>Recommended action</strong><br>1. Verify soil moisture.<br>2. Avoid immediate fertilizer application if the soil is dry.<br>3. Monitor for recovery after rainfall.<br><br><span class="status">Confidence: moderate · human review recommended</span></div></div><div class="input"><input id="copilotInput" placeholder="Ask about a farmer, crop, pest, weather or livestock issue…" onkeydown="if(event.key==='Enter') askAgriSense()"/><button id="askButton" onclick="askAgriSense()">Ask</button></div>
+<div id="copilotStatus" class="small" style="margin-top:9px;display:none"></div></div><div class="card span5"><h3>Farmer profile</h3><table class="table"><tr><th>Location</th><td>Makueni</td></tr><tr><th>Crop</th><td>Maize</td></tr><tr><th>Stage</th><td>18 DAP</td></tr><tr><th>Rainfall</th><td>Below normal</td></tr><tr><th>Risk</th><td><span class="status">Moderate</span></td></tr></table><h3 style="margin-top:20px">Why this matters</h3><div class="small">The system supports—not replaces—the extension worker. Every recommendation can be reviewed, corrected and fed back into the evidence system.</div></div></div></section>
 
 <section id="farm" class="module"><div class="top"><div><div class="eyebrow">Module 02</div><div class="title">Farm Decision Engine</div><div class="sub">Tell me what I should do on my farm this week.</div></div></div><div class="grid"><div class="card span8"><h3>Weekly action plan · Makueni maize</h3><div class="alert"><strong>1 · Protect soil moisture</strong><p>Prioritise moisture conservation. Delay fertilizer application until adequate moisture is available.</p></div><div class="alert"><strong>2 · Monitor crop stress</strong><p>Inspect lower leaves and check for pest symptoms. Upload a photo if symptoms progress.</p></div><div class="alert"><strong>3 · Prepare for rainfall window</strong><p>Use the next suitable rainfall event as the trigger for nutrient application, subject to local agronomic guidance.</p></div></div><div class="card span4"><h3>Decision inputs</h3><div class="row" style="margin:12px 0"><span class="pill">Weather</span><span class="pill">Crop calendar</span></div><div class="row" style="margin:12px 0"><span class="pill">Soil</span><span class="pill">Satellite</span></div><div class="row" style="margin:12px 0"><span class="pill">Farmer report</span></div><div class="small" style="margin-top:18px">Prototype data only. Production deployment would require validated local data sources and agronomic governance.</div></div></div></section>
 
@@ -33,5 +34,85 @@ main{padding:30px 36px;max-width:1400px;width:100%}.top{display:flex;justify-con
 
 <section id="pilot" class="module"><div class="top"><div><div class="eyebrow">Evidence Layer</div><div class="title">Pilot & Evidence</div><div class="sub">Measure whether better information actually changes agricultural decisions.</div></div></div><div class="grid"><div class="card span4"><h3>Recommendation adoption</h3><div class="metric">68%</div><div class="metriclabel">illustrative pilot metric</div></div><div class="card span4"><h3>Decision confidence</h3><div class="metric">+31%</div><div class="metriclabel">illustrative change</div></div><div class="card span4"><h3>Follow-up completed</h3><div class="metric">74%</div><div class="metriclabel">illustrative cohort metric</div></div><div class="card span12"><h3>What the pilot should prove</h3><table class="table"><tr><th>Question</th><th>Evidence</th></tr><tr><td>Does AI improve extension response time?</td><td>Time per case + number of farmers supported</td></tr><tr><td>Do farmers act on recommendations?</td><td>Recommendation → action conversion</td></tr><tr><td>Does advice improve climate resilience?</td><td>Practice adoption + crop/livestock outcomes</td></tr><tr><td>Can the model scale?</td><td>Cost per farmer + integration feasibility</td></tr></table></div></div></section>
 </main></div>
-<script>function tab(id){document.querySelectorAll('.module').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));</script>
+<script>
+function tab(id){
+  document.querySelectorAll('.module').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+
+async function askAgriSense(){
+  const input=document.getElementById('copilotInput');
+  const button=document.getElementById('askButton');
+  const status=document.getElementById('copilotStatus');
+  const chat=document.querySelector('#extension .chat');
+  const question=input.value.trim();
+  if(!question) return;
+
+  const user=document.createElement('div');
+  user.className='msg user';
+  user.textContent=question;
+  chat.appendChild(user);
+
+  const thinking=document.createElement('div');
+  thinking.className='msg ai';
+  thinking.id='thinkingMessage';
+  thinking.innerHTML='<strong>AgriSense is analysing…</strong><br><span class="small">Considering the agricultural context, possible causes and recommended next steps.</span>';
+  chat.appendChild(thinking);
+  chat.scrollTop=chat.scrollHeight;
+
+  input.value='';
+  input.disabled=true;
+  button.disabled=true;
+  button.textContent='Thinking…';
+  status.style.display='block';
+  status.textContent='Connecting to AgriSense AI…';
+
+  try{
+    const response=await fetch('/api/copilot',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        question,
+        context:{
+          location:'Kenya',
+          role:'agricultural extension worker',
+          product:'Lustre AgriSense'
+        }
+      })
+    });
+
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error || 'The AI service returned an error.');
+
+    thinking.remove();
+
+    const ai=document.createElement('div');
+    ai.className='msg ai';
+    ai.innerHTML=formatAgriSenseResponse(data.answer);
+    chat.appendChild(ai);
+    chat.scrollTop=chat.scrollHeight;
+    status.textContent='Assessment generated. Human review remains recommended.';
+  }catch(error){
+    thinking.innerHTML='<strong>AgriSense could not complete the assessment.</strong><br>'+escapeHtml(error.message)+'<br><br><span class="small">Check that the API key is configured in Vercel and that the latest deployment is active.</span>';
+    status.textContent='Connection error.';
+  }finally{
+    input.disabled=false;
+    button.disabled=false;
+    button.textContent='Ask';
+    input.focus();
+  }
+}
+
+function formatAgriSenseResponse(text){
+  return escapeHtml(text)
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^###\s?(.*)$/gm,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+}
+function escapeHtml(text){
+  return String(text).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+</script>
 </body></html>
